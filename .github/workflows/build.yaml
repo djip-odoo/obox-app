@@ -28,12 +28,28 @@ jobs:
             platform:  'windows/amd64'
             os: 'windows-latest'
 
-          # Disable automatic macOS builds for now as it's better to sign in a local environment
-          # with the correct certificates and provisioning profiles.
-          #- name: 'epos-proxy-macos-arm64'
-          #  macos-app-name: 'ePOS proxy'
-          #  platform:  'darwin/arm64'
-          #  os: 'macos-latest'
+          # macOS: one ad-hoc signed .dmg per GitHub-hosted macOS image, since the
+          # bundled Homebrew libusb is built for the runner's macOS version.
+          # (For notarized builds, sign locally with build/build-darwin.sh.)
+          - name: 'epos-proxy-macos14-arm64'
+            macos-app-name: 'ePOS proxy'
+            platform: 'darwin/arm64'
+            os: 'macos-14'
+
+          - name: 'epos-proxy-macos15-arm64'
+            macos-app-name: 'ePOS proxy'
+            platform: 'darwin/arm64'
+            os: 'macos-15'
+
+          - name: 'epos-proxy-macos15-x64'
+            macos-app-name: 'ePOS proxy'
+            platform: 'darwin/amd64'
+            os: 'macos-15-intel'
+
+          - name: 'epos-proxy-macos26-arm64'
+            macos-app-name: 'ePOS proxy'
+            platform: 'darwin/arm64'
+            os: 'macos-26'
 
 
     runs-on: ${{ matrix.build.os }}

@@ -17,7 +17,8 @@ usage() {
 # ── Config ────────────────────────────────────────────────────────────────────
 APP_NAME="ePOS proxy"
 BINARY_NAME="epos-proxy"
-DMG_NAME="epos-proxy-osx-arm64"
+# Can be overridden from the environment (used by CI to name per-macOS-version packages)
+DMG_NAME="${DMG_NAME:-epos-proxy-osx-$(uname -m)}"
 
 # ── Parse args ────────────────────────────────────────────────────────────────
 APPLE_ID=""
